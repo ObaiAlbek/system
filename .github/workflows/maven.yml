@@ -1,0 +1,33 @@
+name: Java CI with Maven
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    - name: Set up JDK 21
+      uses: actions/setup-java@v3
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+        cache: maven
+
+    - name: Build with Maven
+      # Das hier führt "mvn test" aus. Wenn Tests fehlschlagen, bricht die Pipeline ab ❌
+      run: mvn -B package --file pom.xml
+
+    - name: Upload Artifact
+      # Speichert die gebaute .jar Datei temporär (optional, aber cool)
+      uses: actions/upload-artifact@v3
+      with:
+        name: student-system-jar
+        path: target/*.jar
